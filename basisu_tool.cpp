@@ -140,7 +140,7 @@ static bool load_listing_file(const std::string &f, basisu::vector<std::string> 
 	filename.erase(0, 1);
 
 	FILE *pFile = nullptr;
-#ifdef _WIN32
+#if defined(_WIN32) && (defined(_MSC_VER) || !defined(_WIN32_WINNT) || _WIN32_WINNT >= 0x0600)
 	fopen_s(&pFile, filename.c_str(), "r");
 #else
 	pFile = fopen(filename.c_str(), "r");
