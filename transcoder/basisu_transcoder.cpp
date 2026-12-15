@@ -24,7 +24,7 @@
 
 #include <limits.h>
 
-#if defined(_MSC_VER)
+#if defined(_MSC_VER) && !defined(__clang__) && !defined(__GNUC__) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM64))
 	#include <intrin.h> // For __popcnt intrinsic
 #endif
 
@@ -24041,7 +24041,7 @@ namespace basist
 		{
 #if defined(__EMSCRIPTEN__) || defined(__clang__) || defined(__GNUC__)
 			return __builtin_popcount(x);
-#elif defined(_MSC_VER)
+#elif defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM64))
 			return __popcnt(x);
 #else
 			int count = 0;
