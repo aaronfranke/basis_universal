@@ -30250,7 +30250,7 @@ namespace bc7f
 	{
 #if defined(__EMSCRIPTEN__) || defined(__clang__) || defined(__GNUC__)
 		return __builtin_popcount(x);
-#elif defined(_MSC_VER)
+#elif defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM64))
 		return __popcnt(x);
 #else
 		int count = 0;
@@ -34535,11 +34535,7 @@ namespace bc7f
 		
 	static inline int pop16(uint32_t x)
 	{
-#if defined(_MSC_VER)
-		return __popcnt16((unsigned short)x);
-#else
-		return __builtin_popcount(x & 0xFFFFu);
-#endif
+		return popcount32(x & 0xFFFFu);
 	}
 
 	int pick_3subset_pat_index(const uint8_t* pDesired_subsets, uint32_t& best_pat_index_first16, uint32_t flags)
